@@ -38,6 +38,9 @@
 
     // TEST KEYMAP: every key on the base layer types a distinct visible character
     // (outer and thumb keys are 1-9, 0 and -) so each switch can be checked by eye.
+    // Exception: the bottom-right outer key is &bootloader. A key's &bootloader runs on
+    // the half it is physically on, so this reboots the RIGHT half into its UF2
+    // bootloader (a combo would not: combos always run on the left half).
     keymap {
         compatible = "zmk,keymap";
 
@@ -46,7 +49,7 @@
             bindings = <
                 &kp N1    &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U  &kp I     &kp O   &kp P    &kp N2
                 &kp N3    &kp A &kp S &kp D &kp F &kp G   &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
-                &kp N4    &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp N5
+                &kp N4    &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &bootloader
                                 &kp N6 &kp N7 &kp N8   &kp N9 &kp N0 &kp MINUS
             >;
         };
